@@ -28,12 +28,15 @@ export async function POST(request: Request) {
 
   // TODO 1:
   // Replace the empty value with the Gemini model name.
-  const modelName = 'gemini-3.5-flash-lite';
+  const modelName = '';
 
-const result = streamText({
-  model: google(modelName),
-  messages: await convertToModelMessages(messages),
-});
+  const result = streamText({
+    model: google(modelName),
+
+    // TODO 2:
+    // Replace the empty array with converted chat messages.
+    messages: [],
+  });
 
   return result.toUIMessageStreamResponse();
 }
